@@ -103,13 +103,23 @@ public class NumberTriangle {
    * @return the root value at the location indicated by path
    */
   public int retrieve(String path) {
-    // TODO: walk the path one character at a time, starting from this object.
-    //       For each character, move to the left child (if it is 'l') or the
-    //       right child (if it is 'r'). When the path runs out, return the root
-    //       value of wherever you ended up. An empty path means "stay here".
-    //       Hint: String#charAt(int) and String#length() are all you need for the
-    //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    // base case
+    if (path.isEmpty()) {
+      return this.getRoot();
+    } else { // assumes path.length() <= this height
+      // get the next character
+      char[] direction = {path.charAt(0)};
+      String directionString = new String(direction);
+
+      // set the path after the character
+      String newPath = path.substring(1);
+
+      if (directionString.equals("l")) {
+        return this.left.retrieve(newPath);
+      } else { // next character is r
+        return this.right.retrieve(newPath);
+      }
+    }
   }
 
   /**
@@ -167,31 +177,71 @@ public class NumberTriangle {
     // of the "APIs, JSON, and Files" chapter.
     BufferedReader br = Files.newBufferedReader(Path.of(fname));
 
-    // TODO: define any variables that you want to use to keep track of things
-    //       between iterations of the loop below (for example, the row of
-    //       NumberTriangle objects that you built on the previous iteration).
-
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
 
+    // the left and right sub triangles of top
+    NumberTriangle left = null;
+    NumberTriangle right = null;
+
+    // first line
+    String[] firstLine = br.readLine().split(" ");
+    // set the first root
+    top = new NumberTriangle(Integer.parseInt(firstLine[0]));
+
+    // second line
     String line = br.readLine();
+
+    // array of triangles to set left and right
+    NumberTriangle[] lastTris = {top};
+    // array of next triangles to set left and right
+    NumberTriangle[] newTris = new NumberTriangle[2];
+
+    // number of newTris
+    int newLen = 2;
+
     while (line != null) {
+      // split line by spaces to get each child
+      String[] childern = line.split(" ");
 
-      // Remove this line when you are done; it is here so that the starter code
-      // prints the contents of the file when you run it.
-      System.out.println(line);
+      // initially set "the right" to be the first child and add to newTris
+      right = new NumberTriangle(Integer.parseInt(childern[0]));
+      newTris[0] = right;
 
-      // TODO: process the line. Splitting it on spaces gives you the numbers in
-      //       this row; make a NumberTriangle for each one, then wire this row up
-      //       as the children of the previous row. Remember the aliasing: the
-      //       right child of one node is the left child of the next node over.
+      int i = 0;
+      // for every triangle of the last row
+      for (NumberTriangle tri : lastTris) {
+        // the left sub of the current triangle will be the old right of the last triangle
+        left = right;
+        // the right sub of the current triangle will be the next child
+        right = new NumberTriangle(Integer.parseInt(childern[i+1]));
+
+        // set the current triangle's right and left subs
+        tri.setRight(right);
+        tri.setLeft(left);
+
+        // add the sub triangle right to the array of new triangles
+        newTris[i+1] = right;
+
+        i += 1;
+      }
+
+      // number of newTris must be increased by 1 to accommodate increase in row size
+      newLen += 1;
+      // finished adding the subs for the triangles, now to add the subs for the new triangles
+      lastTris = newTris;
+      newTris = new NumberTriangle[newLen];
 
       // read the next line
       line = br.readLine();
     }
+
     br.close();
+
+    // return the original root, who should have all subs accounted for
     return top;
   }
+
 
   /**
    * Loads the example triangle and prints its root value.
