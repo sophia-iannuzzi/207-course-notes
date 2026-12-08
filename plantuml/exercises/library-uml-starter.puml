@@ -20,6 +20,38 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
 
+'class Library {
+'    - users : User[]
+'    - rooms : Room[]
+'}
+'
+'abstract class Room {
+'    - roomNumber : int
+'    + getRoomNumber() : int
+'}
+'
+'interface Reserve {
+'    + reserve() : Boolean
+'    + unReserve()
+'}
+'
+'class StudyRoom extends Room implements Reserve {
+'    - isBooked : Boolean
+'    + StudyRoom(roomNumber : int)
+'    + isBooked() : Boolean
+'    + reserve() : Boolean
+'    + unReserve()
+'}
+
+class LibraryCatalogue extends Catalogue {
+}
+
+abstract class Catalogue {
+    - items : Item[]
+    + addItem(item : Item)
+    + findItem(catalogueNumber : int) : Item
+}
+
 abstract class Item {
   - title : String
   - catalogueNumber : String
@@ -27,19 +59,70 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+class Book extends Item implements Borrow {
+    - loanTime : 3
+    - onLoan : Boolean
+    - onHold : Boolean
+    + Book(title : String, catalogueNumber : String)
+    + getBorrowWeeks() : int
+    + onLoan() : Boolean
+    + onHold() : Boolean
+    + placeOnLoan()
+    + placeOnHold()
+    + removeLoan()
+    + removeHold()
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class DVD extends Item implements Borrow {
+    - loanTime : 1
+    - onLoan : Boolean
+    - onHold : Boolean
+    + DVD(title : String, catalogueNumber : String)
+    + getBorrowWeeks() : int
+    + onLoan() : Boolean
+    + onHold() : Boolean
+    + placeOnLoan()
+    + placeOnHold()
+    + removeLoan()
+    + removeHold()
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+interface Borrow {
+    + getBorrowWeeks() : int
+    + onLoan() : Boolean
+    + onHold() : Boolean
+    + placeOnLoan()
+    + placeOnHold()
+    + removeLoan()
+    + removeHold()
+}
+
+class Member extends User {
+    - number : int
+    - borrowed : Borrow[]
+    - hold : Borrow
+    - toOwe : double
+    + Member(number : int, catalogue : Catalogue)
+    + borrowItem(catalogueNumber : int) : Boolean
+    + placeHold(catalogueNumber : int) : Boolean
+    + setToOwe(double)
+    + getToOwe() : double
+}
+
+class Librarian extends User {
+    + Librarian(catalogue : Catalogue)
+    + addToCatalogue(title : String, loanTime : int)
+    + waiveFee(memberNumber : int)
+}
+
+abstract class User {
+    - catalogue : Catalogue
+}
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
 
 ' TODO: add the arrows between all of your types.
+
 
 @enduml
