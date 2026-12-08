@@ -7,16 +7,18 @@ public class Rectangle {
 
   /**
    * Instantiates a Rectangle object.
+   *
    * @param w the Rectangle width.
    * @param h the Rectangle height.
    */
-  public Rectangle(double w,double h){
-      this.width = w;
-      this.height = h;
+  public Rectangle(double w, double h) {
+    this.width = w;
+    this.height = h;
   }
 
   /**
    * Get the area of this Rectangle.
+   *
    * @return the area
    */
   public double area() {
@@ -25,6 +27,7 @@ public class Rectangle {
 
   /**
    * scales the rectangle.
+   *
    * @param factor to scale the rectangle by.
    */
   public void scale(double factor) {
@@ -34,7 +37,9 @@ public class Rectangle {
 
   /**
    * Compares this Rectangle to another.
+   *
    * @param other the other Rectangle to compare.
+   *
    * @return true if this Rectangle has a larger area than other.
    */
   public boolean isLargerThan(Rectangle other){
