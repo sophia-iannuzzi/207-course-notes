@@ -19,11 +19,11 @@ public class Rectangle {
   /**
    * Get the area of this Rectangle.
    *
-   * @return the area
+   * @return the area.
    */
   public double area() {
-        return width*height;
-    }
+    return width*height;
+  }
 
   /**
    * scales the rectangle.
@@ -42,7 +42,7 @@ public class Rectangle {
    *
    * @return true if this Rectangle has a larger area than other.
    */
-  public boolean isLargerThan(Rectangle other){
-        return area() > other.area();
-    }
+  public boolean isLargerThan(Rectangle other) {
+    return area() > other.area();
+  }
 }
