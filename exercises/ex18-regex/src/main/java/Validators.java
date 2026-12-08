@@ -9,6 +9,9 @@
  * Relevant reading: 14.6. Regex in Java (and 14.4 for identifier patterns).
  */
 public class Validators {
+  private static String emailRegex = "^[\\w\\.%+-]{1,}@[\\w\\.\\-]{1,}\\.[A-Za-z]{2,}$";
+  private static String phoneRegex = "^[\\d]{3}-[\\d]{3}-[\\d]{4}$";
+  private static String javaRegex = "^[a-z_\\$]{1,}[\\w\\$]*$";
 
   /**
    * Returns whether {@code input} looks like an email address: one or more
@@ -20,8 +23,7 @@ public class Validators {
    * @return true iff input is a valid email address
    */
   public static boolean isEmail(String input) {
-    // TODO: return input.matches("...") with an appropriate pattern.
-    return false;
+    return input.matches(emailRegex);
   }
 
   /**
@@ -33,8 +35,7 @@ public class Validators {
    * @return true iff input matches the phone-number pattern
    */
   public static boolean isPhoneNumber(String input) {
-    // TODO
-    return false;
+    return input.matches(phoneRegex);
   }
 
   /**
@@ -46,7 +47,6 @@ public class Validators {
    * @return true iff input is a valid Java identifier
    */
   public static boolean isJavaVariableName(String input) {
-    // TODO
-    return false;
+    return input.matches(javaRegex);
   }
 }
