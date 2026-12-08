@@ -1,3 +1,6 @@
+/**
+ * A class representing a Rectanlge with width and height
+ */
 public class Rectangle {
     private double width;
     private double height;
@@ -11,7 +14,7 @@ public class Rectangle {
      * get the area of this Rectangle
      * @return the area
      */
-    public double area(){
+    public double area() {
         return width*height;
     }
 
