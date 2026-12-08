@@ -43,7 +43,7 @@ hide empty members
 '    + unReserve()
 '}
 
-class LibraryCatalogue extends Catalogue {
+class LibraryCatalogue {
 }
 
 abstract class Catalogue {
@@ -59,7 +59,7 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-class Book extends Item implements Borrow {
+class Book {
     - loanTime : 3
     - onLoan : Boolean
     - onHold : Boolean
@@ -73,7 +73,7 @@ class Book extends Item implements Borrow {
     + removeHold()
 }
 
-class DVD extends Item implements Borrow {
+class DVD {
     - loanTime : 1
     - onLoan : Boolean
     - onHold : Boolean
@@ -97,7 +97,7 @@ interface Borrow {
     + removeHold()
 }
 
-class Member extends User {
+class Member {
     - number : int
     - borrowed : Borrow[]
     - hold : Borrow
@@ -109,7 +109,7 @@ class Member extends User {
     + getToOwe() : double
 }
 
-class Librarian extends User {
+class Librarian {
     + Librarian(catalogue : Catalogue)
     + addToCatalogue(title : String, loanTime : int)
     + waiveFee(memberNumber : int)
@@ -119,10 +119,14 @@ abstract class User {
     - catalogue : Catalogue
 }
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+Item <|-- Book
+Item <|-- DVD
+Borrow <|.. Book
+Borrow <|.. DVD
 
-' TODO: add the arrows between all of your types.
+User <|-- Member
+User <|-- Librarian
 
+Catalogue <|-- LibraryCatalogue
 
 @enduml
