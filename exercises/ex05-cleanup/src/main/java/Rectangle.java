@@ -22,7 +22,7 @@ public class Rectangle {
    * @return the area.
    */
   public double area() {
-    return width*height;
+    return width * height;
   }
 
   /**
