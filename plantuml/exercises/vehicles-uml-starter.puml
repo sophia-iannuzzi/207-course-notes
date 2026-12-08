@@ -28,15 +28,20 @@ abstract class Vehicle {
     + maxSpeed() : int
 }
 
-class Car extends Vehicle {
+class Car {
     + Car(make : String)
     + maxSpeed() : int
 }
 
-class ElectricCar extends Car implements Chargeable {
+class ElectricCar {
     - batteryLevel : int
     + ElectricCar(make : String, batteryLevel : int)
     + maxSpeed() : int
     + charge()
 }
+
+Vehicle <|-- Car
+Car <|-- ElectricCar
+
+Chargeable <|.. ElectricCar
 @enduml
